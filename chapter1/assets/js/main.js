@@ -479,8 +479,10 @@
     if (ph) { lbImg.src = ph.src; lbCap.textContent = 'Ảnh kèm lời chúc ♡'; lb.classList.add('open'); lbList = []; }
   });
   $('#gbAll').addEventListener('click', () => { gbHover = false; stepWall(); });
-  function post(body) {
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+  function post(body, ms = 45000) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl.signal })
+      .then(r => r.json()).finally(() => clearTimeout(t));
   }
 
   /* --- composer --- */
@@ -488,7 +490,8 @@
   let draft = { stickers: [], photo: '', tone: 'cream' };
   $('#cpTray').innerHTML = Object.keys(STK).map(k => `<button type="button" data-s="${k}" aria-label="Sticker"><img src="${stkSrc(k)}" alt=""></button>`).join('');
   function openComposer() { comp.classList.add('open'); comp.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => cpForm.message.focus(), 350); }
-  function closeComposer() { comp.classList.remove('open'); comp.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  let sending = false;
+  function closeComposer() { if (sending) return; comp.classList.remove('open'); comp.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
   $('#openCompose').addEventListener('click', openComposer);
   $('#cpClose').addEventListener('click', closeComposer);
   $('.cp-backdrop').addEventListener('click', closeComposer);
@@ -542,28 +545,56 @@
     e.target.value = '';
   });
   $('#cpPhotoX').addEventListener('click', () => { draft.photo = ''; cpPhoto.classList.remove('has'); });
-  cpForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    const name = cpForm.name.value.trim(), message = cpForm.message.value.trim();
-    if (!name || !message) return;
-    const entry = { name, message, tone: draft.tone, stickers: draft.stickers, photo: draft.photo };
-    const btn = $('#cpSend'); btn.disabled = true; btn.textContent = 'Đang gửi…';
-    let ok = false;
-    if (API) {
-      try { const j = await post({ action: 'add', ...entry }); ok = !!j.ok; if (ok) await loadRemote(); }
-      catch { ok = false; }
-      if (!ok) toast('Chưa gửi được lên Google Sheet, đã lưu tạm trên máy này');
-    }
-    if (!ok) {
-      const loc = store.get(LOCAL_KEY, []);
-      loc.unshift({ ...entry, id: 'loc' + Date.now(), time: new Date().toISOString(), likes: 0 });
-      store.set(LOCAL_KEY, loc.slice(0, 30));
-      if (!API) toast('Đã lưu lời chúc ♡');
-    } else toast('Đã gửi lời chúc ♡');
-    btn.disabled = false; btn.textContent = 'Gửi ♡';
+  /* Đang gửi: hộp quà bé trâu mở liên tục, khoá màn hình cho tới khi có kết quả */
+  const cpSending = $('#cpSending'), cpGift = $('#cpGift'), cpSendMsg = $('#cpSendMsg');
+  let giftTimer = null;
+  function giftLoop(on) {
+    clearInterval(giftTimer);
+    if (!on) return;
+    const seq = [0, 1, 2, 3, 4, 5, 6, 7, 8, 5, 6, 7, 8]; let k = 0;
+    giftTimer = setInterval(() => { cpGift.style.backgroundPosition = `${(seq[k] / 8) * 100}% 0`; k = k + 1 < seq.length ? k + 1 : 5; }, 230);
+  }
+  function sendState(state, text) {
+    cpSending.dataset.state = state; cpSendMsg.innerHTML = text;
+    cpSending.classList.toggle('show', state !== 'idle');
+    giftLoop(state === 'sending');
+  }
+  function finishSend() {
+    sending = false; sendState('idle', '');
     cpForm.reset(); draft = { stickers: [], photo: '', tone: draft.tone }; drawStickers(); cpPhoto.classList.remove('has');
     closeComposer(); gbOffset = 0; renderWall();
     const r = gbWall.getBoundingClientRect(); burstAt(r.left + r.width / 2, Math.max(80, r.top + 40), 18);
+  }
+  let lastEntry = null;
+  async function sendEntry(entry) {
+    sending = true; document.activeElement?.blur(); cpForm.scrollTop = 0;
+    sendState('sending', 'Bé trâu đang mang lời chúc đi gửi…<br><small>Chờ xíu nha, đừng tắt trang ♡</small>');
+    if (!API) {
+      await sleep(1200);
+      const loc = store.get(LOCAL_KEY, []);
+      loc.unshift({ ...entry, id: 'loc' + Date.now(), time: new Date().toISOString(), likes: 0 });
+      store.set(LOCAL_KEY, loc.slice(0, 30));
+      sendState('done', 'Đã lưu lời chúc ♡'); await sleep(1100); finishSend(); return;
+    }
+    let ok = false, err = '';
+    try { const j = await post({ action: 'add', ...entry }); ok = !!j.ok; err = j.error || ''; }
+    catch (e2) { err = e2.name === 'AbortError' ? 'Mạng chậm quá' : 'Không kết nối được'; }
+    if (ok) {
+      sendState('done', 'Gửi thành công rồi ♡');
+      await loadRemote(); await sleep(1100); finishSend();
+    } else {
+      sendState('error', `Chưa gửi được lời chúc 😢<br><small>${esc(err || 'Có lỗi xảy ra')}. Lời chúc vẫn còn nguyên, bạn thử lại nhé.</small>`);
+    }
+  }
+  $('#cpRetry').addEventListener('click', () => lastEntry && sendEntry(lastEntry));
+  $('#cpBack').addEventListener('click', () => { sending = false; sendState('idle', ''); });
+  cpForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+    const name = cpForm.name.value.trim(), message = cpForm.message.value.trim();
+    if (!name || !message) return;
+    lastEntry = { name, message, tone: draft.tone, stickers: draft.stickers, photo: draft.photo };
+    sendEntry(lastEntry);
   });
   renderWall(); loadRemote();
 

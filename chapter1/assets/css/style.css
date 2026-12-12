@@ -721,3 +721,18 @@ footer.sec::before{opacity:.75}
   .player.playing .p-btn{animation:spinDisc 6s linear infinite}
   @keyframes spinDisc{to{transform:rotate(360deg)}}
 }
+
+/* ===== v5: màn đang gửi lời chúc (hộp quà bé trâu) ===== */
+.cp-sending{position:absolute;inset:0;z-index:10;border-radius:24px;background:rgba(236,243,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.cp-sending.show{opacity:1;visibility:visible}
+.cp-gift{width:min(300px,74vw);aspect-ratio:512/341;background:url(../img/gift-pop.webp) 0 0/900% 100% no-repeat;filter:drop-shadow(0 14px 20px rgba(40,70,150,.25))}
+.cp-sending[data-state=done] .cp-gift{background-position:100% 0!important;animation:giftJoy .6s var(--spring) 2}
+.cp-sending[data-state=error] .cp-gift{background-position:0 0!important;filter:grayscale(.4) drop-shadow(0 14px 20px rgba(40,70,150,.2))}
+@keyframes giftJoy{50%{transform:translateY(-10px) scale(1.04)}}
+.cp-send-msg{font-family:var(--hand);font-size:22px;color:var(--ink);line-height:1.35}
+.cp-send-msg small{font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+.cp-send-actions{display:none;gap:10px}
+.cp-sending[data-state=error] .cp-send-actions{display:flex}
+.composer:has(.cp-sending.show) .cp-close{visibility:hidden}
+.cp-box:has(.cp-sending.show){overflow:hidden}
