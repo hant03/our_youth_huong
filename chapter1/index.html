@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Youth ♡ Nguyễn Thùy Hương</title>
+<meta name="description" content="Thanh xuân là để nhớ — món quà nhỏ gửi Nguyễn Thùy Hương, Class of 2027.">
+<meta name="theme-color" content="#7ea2e8">
+<meta property="og:title" content="Our Youth ♡ Thanh xuân là để nhớ">
+<meta property="og:description" content="Cùng mở thiệp nhé? ♡">
+<meta property="og:image" content="assets/img/intro-bg.jpg">
+<link rel="icon" href="assets/img/seal.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="preload" as="image" href="assets/img/intro-bg.jpg">
+<link rel="preload" as="image" href="assets/img/env-pop.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-intro">
+
+<!-- ================= INTRO: THIỆP "THANH XUÂN LÀ ĐỂ NHỚ" ================= -->
+<section id="intro" aria-label="Thiệp mở đầu">
+  <div class="intro-bg"></div>
+  <div class="intro-glow"></div>
+  <div class="twinkles" aria-hidden="true"></div>
+
+  <div class="stage" id="stage">
+    <img class="txt-right write" src="assets/img/txt-right.png" alt="Thanh xuân là để nhớ...">
+    <img class="txt-left write" src="assets/img/txt-left.png" alt="Có những năm tháng khi đi qua rồi, chúng ta mới biết đó là thanh xuân đẹp nhất.">
+
+    <div class="env-wrap">
+      <div class="aura" aria-hidden="true"><i class="rays"></i><i class="rays r2"></i><i class="halo"></i></div>
+      <div class="env-pop" id="envPop" aria-hidden="true"></div>
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Mở thiệp">
+        <img class="env-pocket" src="assets/img/env-whole.webp" alt="">
+        <img class="env-seal" src="assets/img/seal.png" alt="">
+        <img class="env-cow" src="assets/img/cow-peek.png" alt="Bé bò">
+        <span class="cow-shine" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <button class="open-btn" id="openBtn">
+      <span>Click để mở thiệp</span> <b>♥</b>
+      <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l13 7-6 1.6L9.4 18z" fill="#4a64b5" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="sign" aria-label="Biển chỉ đường">
+      <img src="assets/img/sign.png" alt="">
+      <a href="#memories" data-go="memories" class="sign-hit s1" aria-label="Memories"></a>
+      <a href="#moments" data-go="moments" class="sign-hit s2" aria-label="Stories"></a>
+      <a href="#guestbook" data-go="guestbook" class="sign-hit s3" aria-label="Guestbook"></a>
+    </div>
+  </div>
+  <div class="intro-flash"></div>
+</section>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="logo" href="#home">Our Youth <span>♡</span></a>
+  <nav class="menu" id="menu">
+    <a href="#home" class="active">Home</a>
+    <a href="#memories">Our Memories</a>
+    <a href="#moments">Moments</a>
+    <a href="#dearus">Dear Us</a>
+    <a href="#mywish">My Wish ♡</a>
+    <a href="#guestbook">Guestbook</a>
+  </nav>
+  <div class="player" id="player">
+    <span class="note-ic">♫</span>
+    <span class="p-title" id="pTitle">A Thousand Years</span>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <button class="p-btn" id="pBtn" aria-label="Phát / tạm dừng nhạc">
+      <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
+<div class="progress" id="progress"></div>
+
+<!-- ================= MAIN SITE ================= -->
+<main id="site">
+
+  <!-- HERO -->
+  <section class="sec hero" id="home">
+    <div class="sec-bg" data-bg="bg-hero" data-parallax="0.18"></div>
+    <img class="deco plane-doodle" src="assets/img/stk/plane-doodle.png" alt="" aria-hidden="true" data-float>
+    <div class="plane-fly" aria-hidden="true">
+      <svg viewBox="0 0 64 40"><path d="M2 20 62 2 40 38 30 24z" fill="#fff" opacity=".95"/><path d="M30 24 62 2 22 21z" fill="#dfe8fb"/></svg>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-title">
+        <p class="hero-kicker reveal" data-r="down">Thanh xuân của</p>
+        <h1 class="script-title"><img class="title-img" src="assets/img/stk/title-our-youth.png" alt="Our Youth"></h1>
+        <p class="hero-name reveal" data-r="up"></p>
+        <p class="hero-quote reveal" data-r="up" id="heroQuote"></p>
+        <svg class="squiggle reveal" data-r="up" viewBox="0 0 220 24"><path d="M4 16 C60 6 120 6 170 12" /><path d="M190 4c-4-6-14-2-10 5 2 4 9 7 10 11 1-4 8-7 10-11 4-7-6-11-10-5z"/></svg>
+        <ul class="chips reveal" data-r="up" id="chips"></ul>
+      </div>
+      <figure class="polaroid hero-polaroid reveal" data-r="right" data-tilt>
+        <div class="ph slideshow" id="heroShow"></div>
+        <figcaption>Thanh xuân ♡</figcaption>
+      </figure>
+    </div>
+    <a class="scroll-hint" href="#thanhxuan" aria-label="Cuộn xuống"><span></span></a>
+  </section>
+
+  <!-- THANH XUÂN LÀ -->
+  <section class="sec tx" id="thanhxuan">
+    <div class="sec-bg" data-bg="bg-tx" data-parallax="0.1"></div>
+    <div class="wrap tx-grid">
+      <article class="note-img reveal" data-r="left">
+        <img src="assets/img/stk/note-txla.png" alt="Thanh xuân là...">
+        <div class="note-lines" id="txLines"></div>
+      </article>
+      <div class="pola-stack reveal" data-r="zoom" id="polaStack"></div>
+      <img class="deco heart-a" src="assets/img/stk/heart-big.png" alt="" aria-hidden="true" data-float>
+      <p class="side-script reveal" data-r="right">Cảm ơn thanh xuân,<br>vì đã xuất hiện... <span>♡</span></p>
+    </div>
+  </section>
+
+  <!-- OUR MEMORIES -->
+  <section class="sec mem" id="memories">
+    <div class="sec-bg" data-bg="bg-mem" data-parallax="0.08"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="reveal" data-r="left">
+          <h2 class="ttl-img"><img src="assets/img/stk/ttl-memories.png" alt="Our Memories ♡ — Những khoảnh khắc đẹp, thật đáng nhớ..."></h2>
+        </div>
+        <button class="pill-btn reveal" data-r="right" id="seeAll">Xem thêm <span>→</span></button>
+      </div>
+      <div class="carousel reveal" data-r="up">
+        <button class="nav-arrow prev" id="memPrev" aria-label="Trước">←</button>
+        <div class="track" id="memTrack"></div>
+        <button class="nav-arrow next" id="memNext" aria-label="Sau">→</button>
+      </div>
+      <div class="dots" id="memDots"></div>
+    </div>
+  </section>
+
+  <!-- MY WISH -->
+  <section class="sec wish" id="mywish">
+    <div class="sec-bg" data-bg="bg-tx" data-parallax="0.06"></div>
+    <img class="deco wish-plane" src="assets/img/stk/plane-heart.png" alt="" aria-hidden="true" data-float>
+    <div class="wrap wish-grid">
+      <div class="wish-head reveal" data-r="left">
+        <h2 class="script-h">My Wish <span>♡</span></h2>
+        <p class="sub">Gửi những lời chúc, những tâm tư gửi đến chúng ta...</p>
+      </div>
+      <div class="wish-env reveal" data-r="zoom">
+        <img class="wf wf-l" src="assets/img/stk/daisy-bouquet.png" alt="" aria-hidden="true">
+        <img class="wf wf-r" src="assets/img/stk/hydrangea.png" alt="" aria-hidden="true">
+        <button class="wish-pop" id="wishPop" aria-label="Mở hộp quà My Wish"></button>
+      </div>
+      <button class="pill-btn wish-btn reveal" data-r="right" id="openNote">Xem <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- LITTLE MOMENTS -->
+  <section class="sec mom" id="moments">
+    <div class="sec-bg" data-bg="bg-mom" data-parallax="0.08"></div>
+    <div class="wrap mom-grid">
+      <div>
+        <div class="reveal" data-r="left">
+          <h2 class="ttl-img"><img src="assets/img/stk/ttl-moments.png" alt="Little Moments ♡ — Những điều nhỏ nhưng làm nên thanh xuân..."></h2>
+        </div>
+        <div class="moment-cards" id="momentCards"></div>
+      </div>
+      <p class="side-script white reveal" data-r="right">Thanh xuân<br>có bạn, thật tuyệt <span>♡</span></p>
+    </div>
+  </section>
+
+  <!-- GUESTBOOK -->
+  <section class="sec gb" id="guestbook">
+    <div class="sec-bg" data-bg="bg-gb" data-parallax="0.06"></div>
+    <div class="wrap">
+      <div class="gb-head reveal" data-r="left">
+        <h2 class="ttl-img gb-ttl"><img src="assets/img/stk/ttl-guestbook.png" alt="Guestbook ♡ — Cùng nhau lưu lại những lời chúc, những tâm tình nhé!"><button class="gb-all-hit" id="gbAll" aria-label="Xem tất cả"></button></h2>
+      </div>
+      <div class="gb-layout" id="dearus">
+        <button class="dear-us reveal" data-r="left" id="openCompose" data-anchor="dearus" aria-label="Gửi lời nhắn">
+          <img src="assets/img/stk/dear-us.png" alt="Dear Us — Gửi những lời nhắn...">
+          <span class="du-hint">Dán ảnh, dán sticker ♡</span>
+        </button>
+        <div class="gb-wall" id="gbWall"></div>
+      </div>
+      <p class="gb-status" id="gbStatus"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="sec foot" id="footer">
+    <div class="sec-bg" data-bg="bg-foot" data-parallax="0.12"></div>
+    <div class="foot-inner">
+      <p class="foot-script reveal" data-r="up">Thanh xuân ấy...<br><span>cảm ơn vì đã bên nhau</span> ♡</p>
+      <p class="foot-small reveal" data-r="up">Made with love for Nguyễn Thùy Hương · Class of 2027</p>
+    </div>
+    <button class="to-top" id="toTop" aria-label="Lên đầu trang"><img src="assets/img/cow-jump.gif" alt=""><span>Lên đầu</span></button>
+  </footer>
+</main>
+
+<!-- ================= MODAL: THIỆP MY NOTE ================= -->
+<div class="letter-modal" id="letterModal" aria-hidden="true" role="dialog" aria-label="Thiệp">
+  <div class="lm-backdrop"></div>
+  <div class="lm-stage">
+    <div class="genv-back"></div>
+    <div class="lm-paper" id="lmPaper">
+      <img class="paper-img" src="assets/img/letter-paper.webp" alt="">
+      <div class="lm-content">
+        <div class="lm-text" id="lmText"></div>
+        <div class="lm-photos" id="lmPhotos"></div>
+      </div>
+      <img class="lm-cow" src="assets/img/cow-loop.gif" alt="Bé trâu">
+    </div>
+    <div class="genv-front"><span class="genv-heart">♥</span></div>
+    <div class="lm-clouds"></div>
+    <div class="lm-pager">
+      <button id="lmPrev" aria-label="Trang trước">‹</button>
+      <span id="lmPage">1 / 2</span>
+      <button id="lmNext" aria-label="Trang sau">›</button>
+    </div>
+    <button class="lm-close" id="lmClose" aria-label="Đóng">×</button>
+  </div>
+</div>
+
+<!-- ================= COMPOSER: VIẾT LỜI CHÚC ================= -->
+<div class="composer" id="composer" aria-hidden="true" role="dialog" aria-label="Viết lời chúc">
+  <div class="cp-backdrop"></div>
+  <form class="cp-box" id="cpForm" autocomplete="off">
+    <button type="button" class="cp-close" id="cpClose" aria-label="Đóng">×</button>
+    <h3 class="cp-title">Gửi lời nhắn <span>♡</span></h3>
+    <div class="cp-card" id="cpCard" data-tone="cream">
+      <div class="cp-photo" id="cpPhoto"><span>+ Dán ảnh</span><img alt=""><button type="button" class="cp-photo-x" id="cpPhotoX" aria-label="Bỏ ảnh">×</button></div>
+      <textarea name="message" maxlength="300" rows="4" placeholder="Viết lời chúc cho Hương..." required></textarea>
+      <input name="name" maxlength="40" placeholder="Tên của bạn" required>
+      <div class="cp-stickers" id="cpStickers"></div>
+    </div>
+    <input type="file" accept="image/*" id="cpFile" hidden>
+    <div class="cp-tools">
+      <div class="cp-tray" id="cpTray" aria-label="Chọn sticker"></div>
+      <div class="cp-row">
+        <div class="cp-tones" id="cpTones">
+          <button type="button" data-tone="cream" class="on" aria-label="Giấy kem"></button>
+          <button type="button" data-tone="sky" aria-label="Giấy xanh"></button>
+          <button type="button" data-tone="pink" aria-label="Giấy hồng"></button>
+          <button type="button" data-tone="mint" aria-label="Giấy bạc hà"></button>
+        </div>
+        <button type="button" class="cp-addphoto" id="cpAddPhoto">📷 Dán ảnh</button>
+        <button type="submit" class="send" id="cpSend">Gửi ♡</button>
+      </div>
+      <p class="cp-tip">Chạm sticker để dán, kéo để đổi chỗ, chạm 2 lần để gỡ.</p>
+    </div>
+  </form>
+</div>
+
+<!-- ================= GALLERY / LIGHTBOX ================= -->
+<div class="gallery" id="gallery" aria-hidden="true">
+  <div class="g-head">
+    <h3 class="script-h">All Memories <span>♡</span></h3>
+    <button class="g-close" id="gClose" aria-label="Đóng">×</button>
+  </div>
+  <div class="g-grid" id="gGrid"></div>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Đóng">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Ảnh sau">›</button>
+</div>
+<div class="toast" id="toast"></div>
+<div id="ytHolder" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="daisy" viewBox="0 0 40 40">
+      <g fill="#fff" stroke="#c9d6f3" stroke-width=".6">
+        <ellipse cx="20" cy="9" rx="4" ry="8"/><ellipse cx="20" cy="31" rx="4" ry="8"/>
+        <ellipse cx="9" cy="20" rx="8" ry="4"/><ellipse cx="31" cy="20" rx="8" ry="4"/>
+        <ellipse cx="12" cy="12" rx="4" ry="8" transform="rotate(-45 12 12)"/><ellipse cx="28" cy="28" rx="4" ry="8" transform="rotate(-45 28 28)"/>
+        <ellipse cx="28" cy="12" rx="4" ry="8" transform="rotate(45 28 12)"/><ellipse cx="12" cy="28" rx="4" ry="8" transform="rotate(45 12 28)"/>
+      </g>
+      <circle cx="20" cy="20" r="5" fill="#f4cf6a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/photos.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
