@@ -395,19 +395,19 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const fmtDate = t => { const d = new Date(t); return isNaN(d) ? String(t || '') : `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`; };
   const gbWall = $('#gbWall'), gbStatus = $('#gbStatus');
-  let remote = [], showAll = false;
+  let remote = [];
   const defaults = C.guestbook.map((g, i) => ({ id: 'cfg' + i, name: g.name, message: g.message, time: g.date, likes: g.likes || 0, tone: g.tone || 'cream', stickers: g.stickers || [{ s: 'heart-big', x: 92, y: 8, r: 12 }, { s: 'flower-blue', x: 6, y: 90, r: -10 }] }));
   const allEntries = () => [...remote, ...store.get(LOCAL_KEY, []), ...defaults];
 
   async function loadRemote() {
     if (!API) { gbStatus.textContent = ''; return; }
-    gbStatus.textContent = 'Đang tải lời chúc… ♡';
+    gbStatus.dataset.busy = 1; gbStatus.textContent = 'Đang tải lời chúc… ♡';
     try {
       const r = await fetch(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now());
       const j = await r.json();
       remote = (j.data || []).map(x => ({ ...x, remote: true, stickers: typeof x.stickers === 'string' ? safeJSON(x.stickers) : (x.stickers || []) }));
-      gbStatus.textContent = '';
-    } catch (e) { gbStatus.textContent = 'Chưa tải được lời chúc từ Google Sheet, thử lại sau nhé.'; }
+      gbStatus.textContent = ''; delete gbStatus.dataset.busy;
+    } catch (e) { delete gbStatus.dataset.busy; gbStatus.textContent = 'Chưa tải được lời chúc từ Google Sheet, thử lại sau nhé.'; }
     renderWall();
   }
   const safeJSON = t => { try { return JSON.parse(t) || []; } catch { return []; } };
@@ -423,12 +423,49 @@
       <div class="g-foot"><span class="g-name">— ${esc(g.name)} ♡</span><span>${esc(fmtDate(g.time))}</span>
       <button class="like ${liked ? 'on' : ''}" data-id="${esc(g.id)}" aria-label="Thích">${liked ? '♥' : '♡'} <b>${(+g.likes || 0) + (liked && !g.remote ? 1 : 0)}</b></button></div>${stk}</article>`;
   }
+  /* Tường lời chúc: hiện tối đa 5; nhiều hơn 5 thì tự cuộn lên 1 lời chúc mỗi 5 giây */
+  const GB_SHOW = 5, GB_STEP_MS = 5000;
+  let gbOffset = 0, gbHover = false, gbBusy = false;
   function renderWall() {
-    const all = allEntries(), n = innerWidth < 640 ? 4 : 6;
-    const list = showAll ? all : all.slice(0, n);
-    gbWall.innerHTML = (all.length ? '' : `<button class="gb-empty" onclick="document.getElementById('openCompose').click()">Hãy là người đầu tiên<br>gửi lời chúc cho Hương nhé ♡</button>`) + list.map(cardHTML).join('') + (all.length > n ? `<button class="pill-btn gb-more" id="gbMore">${showAll ? 'Thu gọn ↑' : `Xem tất cả ${all.length} lời chúc →`}</button>` : '');
-    $('#gbMore')?.addEventListener('click', () => { showAll = !showAll; renderWall(); });
+    const all = allEntries();
+    if (!all.length) {
+      gbWall.innerHTML = `<button class="gb-empty" onclick="document.getElementById('openCompose').click()">Hãy là người đầu tiên<br>gửi lời chúc cho Hương nhé ♡</button>`;
+      gbWall.style.height = ''; return;
+    }
+    gbOffset %= all.length;
+    const n = Math.min(GB_SHOW, all.length);
+    const list = []; for (let k = 0; k < Math.min(n + 1, all.length); k++) list.push(all[(gbOffset + k) % all.length]);
+    gbWall.innerHTML = `<div class="gb-track">${list.map((g, k) => cardHTML(g, gbOffset + k)).join('')}</div>`;
+    if (!gbStatus.dataset.busy) gbStatus.textContent = all.length > GB_SHOW ? `${all.length} lời chúc ♡ tự cuộn mỗi 5 giây` : '';
+    fitWall(n);
   }
+  function fitWall(n) {
+    const cards = $$('.gb-track .gcard', gbWall); if (!cards.length) return;
+    requestAnimationFrame(() => {
+      const track = $('.gb-track', gbWall), first = cards[0].offsetTop;
+      const last = cards[Math.min(n, cards.length) - 1];
+      gbWall.style.setProperty('--gb-h', (last.offsetTop + last.offsetHeight - first + 14) + 'px');
+      track.style.transition = 'none'; track.style.transform = 'translateY(0)';
+    });
+  }
+  async function stepWall() {
+    const all = allEntries();
+    if (all.length <= GB_SHOW || gbHover || gbBusy || document.hidden) return;
+    const track = $('.gb-track', gbWall); if (!track) return;
+    const cards = $$('.gcard', track); if (cards.length < 2) return;
+    gbBusy = true;
+    const d = cards[1].offsetTop - cards[0].offsetTop;
+    cards[0].classList.add('leaving');
+    track.style.transition = 'transform .9s cubic-bezier(.65,0,.35,1)';
+    track.style.transform = `translateY(${-d}px)`;
+    await sleep(950);
+    gbOffset = (gbOffset + 1) % all.length;
+    renderWall(); gbBusy = false;
+  }
+  setInterval(stepWall, GB_STEP_MS);
+  gbWall.addEventListener('mouseenter', () => gbHover = true);
+  gbWall.addEventListener('mouseleave', () => gbHover = false);
+  addEventListener('resize', () => renderWall());
   gbWall.addEventListener('click', e => {
     const lk = e.target.closest('.like');
     if (lk) {
@@ -441,7 +478,7 @@
     const ph = e.target.closest('.g-photo');
     if (ph) { lbImg.src = ph.src; lbCap.textContent = 'Ảnh kèm lời chúc ♡'; lb.classList.add('open'); lbList = []; }
   });
-  $('#gbAll').addEventListener('click', () => { showAll = !showAll; renderWall(); });
+  $('#gbAll').addEventListener('click', () => { gbHover = false; stepWall(); });
   function post(body) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
   }
@@ -525,7 +562,7 @@
     } else toast('Đã gửi lời chúc ♡');
     btn.disabled = false; btn.textContent = 'Gửi ♡';
     cpForm.reset(); draft = { stickers: [], photo: '', tone: draft.tone }; drawStickers(); cpPhoto.classList.remove('has');
-    closeComposer(); renderWall();
+    closeComposer(); gbOffset = 0; renderWall();
     const r = gbWall.getBoundingClientRect(); burstAt(r.left + r.width / 2, Math.max(80, r.top + 40), 18);
   });
   renderWall(); loadRemote();

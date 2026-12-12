@@ -696,3 +696,28 @@ footer.sec::before{opacity:.75}
 .note-img .note-lines p{line-height:1.5;font-size:clamp(12px,1.1vw,15px)}
 
 .wf-l{left:2%;top:10%}.wf-r{right:0;top:2%}
+
+/* ===== v4: tường lời chúc tối đa 5, tự cuộn ===== */
+.gb-wall{columns:auto;height:auto}
+.gb-wall:has(.gb-track){height:var(--gb-h,auto);overflow:hidden;position:relative;transition:height .6s var(--ease);
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),transparent)}
+.gb-track{display:flex;flex-direction:column;gap:14px;padding:12px 6px 0;will-change:transform}
+.gb-track .gcard{margin:0;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ph msg" "ph foot";column-gap:14px;align-items:start;animation:none}
+.gb-track .gcard .g-photo{grid-area:ph;width:92px;height:92px;margin:0}
+.gb-track .gcard .g-msg{grid-area:msg;font-size:17px}
+.gb-track .gcard .g-foot{grid-area:foot;margin-top:6px;gap:10px}
+.gb-track .gcard:not(:has(.g-photo)){grid-template-columns:1fr;grid-template-areas:"msg" "foot"}
+.gb-track .gcard.leaving{opacity:0;transition:opacity .8s}
+.gb-count{position:absolute;right:8px;bottom:0;font-size:12px;color:var(--ink-2);background:rgba(255,255,255,.7);padding:2px 10px;border-radius:99px}
+.gb-wall{position:relative}
+
+/* ===== v4: nhạc trên điện thoại chỉ còn nút tròn ===== */
+#ytHolder,#ytHolder *{position:fixed!important;left:-200px!important;bottom:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;clip-path:inset(50%)!important}
+@media (max-width:860px){
+  .player{padding:0;gap:0;border-radius:50%;width:50px;height:50px;justify-content:center;right:12px;bottom:14px;background:rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(40,70,150,.3)}
+  .player .note-ic,.player .p-title,.player .eq{display:none!important}
+  .player .p-btn{width:42px;height:42px}
+  .player .p-btn svg{width:18px}
+  .player.playing .p-btn{animation:spinDisc 6s linear infinite}
+  @keyframes spinDisc{to{transform:rotate(360deg)}}
+}

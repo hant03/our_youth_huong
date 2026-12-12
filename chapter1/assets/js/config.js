@@ -109,7 +109,7 @@ window.SITE_CONFIG = {
      Sheet: https://docs.google.com/spreadsheets/d/1Ln3waszvd1dLIQAm0deYa7bqldDCmFJMnehlEsKb-jY/edit
      Làm theo file google-apps-script/HUONG-DAN.md rồi dán link Web app (…/exec) vào đây.
      Để trống thì lời chúc chỉ lưu tạm trên máy người viết. */
-  guestbookApi: "",
+  guestbookApi: "https://script.google.com/macros/s/AKfycbyeHxUpdqiNRy_fskkat0ty719-9J6bt6sByO_mb24e50B0qGbLZAfZNZphUIZbU3Qw/exec",
 
   /* Lời chúc mặc định trong Guestbook (khách mới viết sẽ lưu trên trình duyệt của họ) */
   guestbook: []
